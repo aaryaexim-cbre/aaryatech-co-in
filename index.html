@@ -1,0 +1,781 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AaryaTech Intelligence and Innovations</title>
+<meta name="description" content="AaryaTech Intelligence and Innovations Private Limited — a registered technology company for applied intelligence and innovation, based in Kapadwanj, Gujarat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:#0B0D12;color:#E7E9EE;font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,.disp{font-family:'Space Grotesk',system-ui,sans-serif}
+.mono{font-family:'JetBrains Mono',monospace}
+a{color:#F0A868;text-decoration:none}
+.navlink{position:relative;color:#A6ACBA;text-decoration:none;font-weight:500;font-size:14px;padding-bottom:4px;white-space:nowrap}
+.navlink::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;background:#F0A868;transition:width .25s ease}
+.navlink:hover{color:#E7E9EE}.navlink:hover::after{width:100%}
+.btn-primary{background:linear-gradient(135deg,#F0A868,#D97757);color:#0B0D12;border:none;border-radius:9px;padding:13px 26px;font-weight:700;font-size:15px;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 10px 28px -8px rgba(240,168,104,.55)}
+.btn-ghost{background:rgba(255,255,255,.03);color:#E7E9EE;border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:12px 25px;font-weight:600;font-size:15px;transition:border-color .2s,background .2s;cursor:pointer}
+.btn-ghost:hover{border-color:rgba(255,255,255,.34);background:rgba(255,255,255,.06)}
+.card{background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.09);border-radius:16px;padding:32px;backdrop-filter:blur(6px);transition:transform .3s ease,border-color .3s ease,background .3s ease}
+.pcard:hover{transform:translateY(-6px);border-color:rgba(240,168,104,.4);background:rgba(255,255,255,.055)}
+.tag{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 13px;font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:translateY(0)}
+.icowrap{width:46px;height:46px;border-radius:11px;display:flex;align-items:center;justify-content:center;margin-bottom:18px}
+@keyframes drift{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(30px,-20px) scale(1.08)}}
+.orb{position:fixed;border-radius:50%;filter:blur(80px) saturate(1.9);opacity:.5;animation:drift 16s ease-in-out infinite;pointer-events:none;z-index:0}
+@keyframes bloomSpread{0%{transform:translate(-10%,-10%) scale(.75);opacity:.4}50%{transform:translate(4%,3%) scale(1.3);opacity:.7}100%{transform:translate(-10%,-10%) scale(.75);opacity:.4}}
+@keyframes bloomHue{0%{filter:blur(80px) saturate(2) hue-rotate(0deg)}100%{filter:blur(80px) saturate(2) hue-rotate(360deg)}}
+.bloom{position:fixed;top:-260px;left:-260px;width:980px;height:980px;max-width:140vw;border-radius:50%;pointer-events:none;z-index:0;
+  background:conic-gradient(from 90deg at 50% 50%,#F0A868,#E3677E,#8B6CF0,#4C6EF5,#2DD4A7,#F0A868);
+  animation:bloomSpread 14s ease-in-out infinite,bloomHue 22s linear infinite;mix-blend-mode:screen}
+.bloom2{position:fixed;bottom:-300px;right:-280px;width:900px;height:900px;max-width:140vw;border-radius:50%;pointer-events:none;z-index:0;
+  background:conic-gradient(from 270deg at 50% 50%,#2DD4A7,#4C6EF5,#8B6CF0,#E3677E,#F0A868,#2DD4A7);
+  animation:bloomSpread 18s ease-in-out infinite reverse,bloomHue 26s linear infinite reverse;mix-blend-mode:screen;opacity:.52}
+.colorScrim{position:fixed;inset:0;background:rgba(9,10,14,.74);pointer-events:none;z-index:0}
+.stat{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:clamp(24px,4vw,34px);color:#F5F6F8}
+.step{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex:none}
+.rline{position:absolute;left:14px;top:30px;bottom:-28px;width:1.5px;background:rgba(255,255,255,.1)}
+.sec{position:relative;max-width:1280px;margin:0 auto;padding:24px clamp(18px,5vw,64px) 56px}
+.h1t{font-size:clamp(30px,6vw,52px);line-height:1.12}
+.h2t{font-size:clamp(22px,4.2vw,30px)}
+.h3t{font-size:clamp(16px,3.2vw,20px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.gridauto{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px}
+.speakbtn{display:inline-flex;align-items:center;gap:9px;background:rgba(240,168,104,.14);color:#F0A868;border:1px solid rgba(240,168,104,.3);border-radius:999px;padding:11px 20px;font-weight:700;font-size:13.5px;cursor:pointer;white-space:nowrap;transition:background .2s,transform .2s}
+.speakbtn:hover{background:rgba(240,168,104,.22);transform:translateY(-1px)}
+.speakbtn.on{background:rgba(45,212,167,.16);color:#2DD4A7;border-color:rgba(45,212,167,.35)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.pulse{animation:pulse 1s ease-in-out infinite}
+.flabel{display:block;font-size:12.5px;font-weight:600;color:#A6ACBA;margin-bottom:6px}
+.freq{color:#F0A868;font-weight:700}
+.finput,.fselect,.ftextarea{width:100%;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.14);border-radius:9px;padding:11px 13px;font-size:14px;font-family:inherit;color:#E7E9EE;transition:border-color .2s,background .2s}
+.finput::placeholder,.ftextarea::placeholder{color:#565C68}
+.finput:focus,.fselect:focus,.ftextarea:focus{outline:none;border-color:rgba(240,168,104,.55);background:rgba(255,255,255,.065)}
+.fselect{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23A6ACBA' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.ftextarea{resize:vertical;min-height:72px;line-height:1.5}
+.fgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.ffield{margin-bottom:14px}
+.fcheckrow{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#A6ACBA;line-height:1.5;margin-bottom:14px}
+.fcheckrow input{margin-top:3px;flex:none}
+.fnote{font-size:12px;color:#6E7585;margin-top:4px;line-height:1.5}
+.hidden{display:none !important}
+.navbar{position:sticky;top:0;z-index:50;background:rgba(11,13,18,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07)}
+.totop{position:fixed;right:22px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;background:rgba(240,168,104,.14);border:1px solid rgba(240,168,104,.35);color:#F0A868;display:flex;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .25s ease,transform .25s ease,background .2s ease}
+.totop.show{opacity:1;pointer-events:auto;transform:translateY(0)}
+.totop:hover{background:rgba(240,168,104,.24)}
+@media (max-width:760px){
+  .totop{right:16px;bottom:16px;width:40px;height:40px}
+}
+@media (max-width:760px){
+  .fgrid{grid-template-columns:1fr}
+  .grid3,.grid2{grid-template-columns:1fr}
+  .card{padding:22px}
+  .navrow{gap:16px !important;font-size:13px}
+  .heroBtns{width:100%}
+  .heroBtns button{width:100%;text-align:center}
+  .aboutFlex{flex-direction:column}
+  .factbox{flex:1 1 auto !important;width:100%}
+  .ovflex{flex-direction:column;align-items:stretch !important}
+  .ovflex .speakbtn{width:100%;justify-content:center}
+  .footflex{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<div style="position:relative;width:100%;max-width:100%;overflow-x:clip;background-image:radial-gradient(rgba(255,255,255,.055) 1px,transparent 1px);background-size:26px 26px">
+
+<div class="bloom"></div>
+<div class="bloom2"></div>
+<div class="orb" style="width:420px;height:420px;background:#4C6EF5;top:120px;right:-140px;animation-delay:-6s"></div>
+<div class="orb" style="width:380px;height:380px;background:#E3677E;bottom:260px;left:-120px;animation-delay:-11s"></div>
+<div class="orb" style="width:340px;height:340px;background:#2DD4A7;top:48vh;right:10vw;animation-delay:-3s"></div>
+<div class="orb" style="width:360px;height:360px;background:#F0A868;bottom:-100px;right:28vw;animation-delay:-8s"></div>
+<div class="colorScrim"></div>
+
+<!-- NAV -->
+<div class="navbar">
+<div class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;flex-wrap:wrap;gap:14px">
+  <a href="#" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#E7E9EE;display:flex;align-items:center;gap:9px;text-decoration:none">
+    <span style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#F0A868,#D97757);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#0B0D12;font-weight:800;flex:none">A</span>
+    <span>AaryaTech <span style="color:#F0A868">Intelligence</span>&nbsp;&amp; Innovations</span>
+  </a>
+  <div class="navrow" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <a class="navlink" href="#overview">Overview</a>
+    <a class="navlink" href="#about">About</a>
+    <a class="navlink" href="#scope">Scope</a>
+    <a class="navlink" href="#projects">Builds</a>
+    <a class="navlink" href="#opportunity">Market</a>
+    <a class="navlink" href="#roadmap">Roadmap</a>
+    <a class="navlink" href="#pipeline">Pipeline</a>
+    <a class="navlink" href="#apply">Apply</a>
+    <a class="navlink" href="#contact">Contact</a>
+  </div>
+</div>
+</div>
+
+<!-- HERO -->
+<div class="sec" style="padding-top:48px">
+  <div class="reveal" style="max-width:780px">
+    <div class="tag mono" style="background:rgba(240,168,104,.12);color:#F0A868;border:1px solid rgba(240,168,104,.25);margin-bottom:22px"><span class="dot" style="background:#F0A868"></span>CIN U62099GJ2026PTC186785 · Kapadwanj, Gujarat</div>
+    <h1 class="h1t" style="margin:0 0 22px;font-weight:700;color:#F5F6F8">A registered technology company for applied intelligence and innovation.</h1>
+    <p style="margin:0 0 30px;font-size:clamp(15px,2.4vw,18px);line-height:1.7;color:#A6ACBA;max-width:640px">Incorporated 26 November 2026 under the Companies Act, 2013. Our Memorandum of Association defines a specific, filed scope of business — software and AI platforms, EXIM compliance technology, applied research, and education. What follows on this page is drawn from that filing and from what is actually built today, not from aspiration.</p>
+    <div class="heroBtns" style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="#scope"><button class="btn-primary">See our registered scope &rarr;</button></a>
+      <a href="#contact"><button class="btn-ghost">Get in touch</button></a>
+    </div>
+  </div>
+</div>
+
+<!-- OVERVIEW / LISTEN -->
+<div id="overview" class="sec">
+  <div class="card reveal ovflex" style="display:flex;gap:28px;align-items:flex-start;justify-content:space-between">
+    <div style="flex:1 1 420px">
+      <div class="tag mono" style="background:rgba(45,212,167,.12);color:#2DD4A7;border:1px solid rgba(45,212,167,.25);margin-bottom:14px"><span class="dot" style="background:#2DD4A7"></span>60-second overview</div>
+      <h2 class="h2t" style="margin:0 0 12px;color:#F5F6F8">Read it, or listen to it</h2>
+      <p id="overviewText" style="margin:0;font-size:14.5px;line-height:1.75;color:#A6ACBA">AaryaTech Intelligence and Innovations is a Gujarat-based technology company, incorporated in November 2026 and founded by Rishi Acharya. Its registered scope of business covers artificial intelligence and software platforms, export-import trade compliance technology, financial market analytics, agricultural and rural technology, document verification, education and training, and research with government and public-sector partners. Three products are live or in active development today. HeraFeri is a beta-testing build of our EXIM compliance chat approach, used to test real queries and gather feedback — it is not the final product. Pro Cam HS classifies product photos into Harmonized System chapters, with full code and duty lookup planned next. AaryaExim dot A I, also called CBRE, is the company's flagship compliance intelligence platform, currently under active development on a seven-engine architecture, and is the final product that HeraFeri's testing feeds into. Together, these form the foundation for a roadmap toward enterprise and government adoption across the company's registered areas of business.</p>
+    </div>
+    <button class="speakbtn" id="speakBtn" aria-label="Play or stop the audio overview">
+      <svg id="speakIconOn" class="pulse hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+      <svg id="speakIconOff" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18 6a9 9 0 0 1 0 12"/></svg>
+      <span id="speakLabel">Listen to overview</span>
+    </button>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="sec">
+  <div class="card reveal aboutFlex" style="display:flex;gap:40px;flex-wrap:wrap">
+    <div style="flex:1 1 320px">
+      <div class="tag mono" style="background:rgba(76,110,245,.12);color:#8EA2F7;border:1px solid rgba(76,110,245,.25);margin-bottom:16px">Who we are</div>
+      <h2 class="h2t" style="margin:0 0 14px;color:#F5F6F8">About the company</h2>
+      <p style="margin:0 0 14px;font-size:15px;line-height:1.75;color:#A6ACBA">AaryaTech Intelligence and Innovations Private Limited is a solo-founder-built technology company based in Kapadwanj, Gujarat, working at the intersection of EXIM (export-import) compliance, applied AI, and rural/education technology.</p>
+      <p style="margin:0;font-size:15px;line-height:1.75;color:#A6ACBA">Founded by Rishi Bharatkumar Acharya, who brings 12+ years of direct, hands-on EXIM trade experience, alongside spouse Rucha Acharya as co-director. Every product below is designed, built, and maintained in-house.</p>
+    </div>
+    <div class="factbox" style="flex:0 0 280px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:22px;align-self:flex-start">
+      <div class="mono" style="font-size:11px;font-weight:600;letter-spacing:.08em;color:#6E7585;text-transform:uppercase;margin-bottom:14px">Company facts</div>
+      <div style="display:flex;flex-direction:column;gap:11px;font-size:13.5px;color:#C8CCD6">
+        <div><span style="color:#6E7585">CIN</span><br>U62099GJ2026PTC186785</div>
+        <div><span style="color:#6E7585">Incorporated</span><br>26 November 2026</div>
+        <div><span style="color:#6E7585">Registered office</span><br>Shop No. 91-92 F.F, Nandani Plaza, Modasa Road, Kapadwanj, Kheda – 387620, Gujarat</div>
+        <div><span style="color:#6E7585">Director</span><br>Rishi B. Acharya — Founder &amp; Director</div>
+        <div><span style="color:#6E7585">Co-Director</span><br>Rucha Acharya</div>
+        <div><span style="color:#6E7585">Paid-up capital</span><br>₹1,00,000</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SCOPE OF BUSINESS -->
+<div id="scope" class="sec">
+  <div class="reveal">
+    <div class="tag mono" style="background:rgba(76,110,245,.12);color:#8EA2F7;border:1px solid rgba(76,110,245,.25);margin-bottom:16px">Per the Memorandum of Association</div>
+    <h2 class="h2t" style="margin:0 0 8px;color:#F5F6F8">Registered scope of business</h2>
+    <p style="margin:0 0 32px;font-size:15px;line-height:1.7;color:#A6ACBA;max-width:800px">The company&#39;s objects clause, filed with the Ministry of Corporate Affairs, sets out eight areas of permitted business. Each one below is stated as filed — including the exclusions written into it, which limit where a licence or registration would otherwise be required.</p>
+  </div>
+
+  <div class="grid2">
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">AI &amp; software platforms</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Software, AI, machine learning, computer vision, NLP, data analytics, SaaS, mobile/desktop apps, APIs, voice interfaces, and IoT integration, in India and abroad.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">EXIM trade compliance technology</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Technology platforms and compliance tools for export-import trade — excluding Customs Broker business unless a separate licence is obtained.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Financial market analytics</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Financial market data analytics and algorithmic trading software — excluding regulated investment advice, portfolio management, or research-analyst services unless separately registered.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Agricultural &amp; rural technology</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Agricultural science, soil-fertility and rural-development technology, and food/ingredient safety analytics — excluding statutory testing that requires accredited-laboratory certification unless accredited.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Document verification services</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Document processing, cross-verification, and record-reconciliation advisory — without claiming governmental verification or authority to alter official records, and handled on a privacy-conscious basis.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Education &amp; training</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">E-learning platforms, published educational materials, and paid or free training, workshops, mentorships, and internships — issuing private certificates of completion, distinct from statutory accreditation.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">AI-agent orchestration &amp; consultancy</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Technology architecture, AI, and digital-transformation consultancy, including AI-agent orchestration and automation systems for business compliance, accounting, and administrative functions.</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Research, IP &amp; public-sector engagement</h3>
+      <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Cross-sector R&amp;D and IP commercialisation, feasibility studies, and contracts or projects for Central/State Government bodies, PSUs, and statutory bodies, including hackathons and technology exhibitions.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- PROJECTS -->
+<div id="projects" class="sec">
+  <div class="reveal">
+    <h2 class="h2t" style="margin:0 0 8px;color:#F5F6F8">Current builds</h2>
+    <p style="margin:0 0 32px;font-size:15px;color:#A6ACBA">Of the eight registered areas above, three have working software today. Status, target user, and revenue model are stated plainly — the last of these is our plan, not a proven result.</p>
+  </div>
+
+  <div class="grid3">
+
+    <div class="card pcard reveal" style="display:flex;flex-direction:column">
+      <div class="icowrap" style="background:rgba(16,185,129,.12)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </div>
+      <div class="tag" style="background:rgba(16,185,129,.12);color:#2DD4A7;border:1px solid rgba(16,185,129,.25);margin-bottom:14px;align-self:flex-start"><span class="dot" style="background:#2DD4A7"></span>Beta · not a final product</div>
+      <h3 class="h3t" style="margin:0 0 10px;color:#F5F6F8">HeraFeri</h3>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#A6ACBA;flex:1">A beta-testing version of our EXIM compliance chat approach — not the final product. It runs on static EXIM knowledge plus AI-generated commentary to test real user queries and gather feedback. The final product, AaryaExim.ai (CBRE), is being built separately as a deterministic rule-engine architecture; what HeraFeri learns here feeds directly into that build once it is ready.</p>
+      <div style="font-size:12.5px;line-height:1.8;color:#8A9099;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)">
+        <div><span style="color:#55595F">Who it&#39;s for —</span> early users and testers giving feedback on compliance-chat accuracy and usefulness</div>
+        <div style="margin-top:6px"><span style="color:#55595F">Revenue —</span> none; this is a free testing ground, not a priced product</div>
+      </div>
+      <div class="mono" style="font-size:12px;color:#6E7585;margin-top:12px"><a href="https://heraferi.co.in" target="_blank" rel="noopener">heraferi.co.in</a></div>
+    </div>
+
+    <div class="card pcard reveal" style="display:flex;flex-direction:column">
+      <div class="icowrap" style="background:rgba(16,185,129,.12)">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#2DD4A7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+      </div>
+      <div class="tag" style="background:rgba(16,185,129,.12);color:#2DD4A7;border:1px solid rgba(16,185,129,.25);margin-bottom:14px;align-self:flex-start"><span class="dot" style="background:#2DD4A7"></span>Live · Step 1 of 2</div>
+      <h3 class="h3t" style="margin:0 0 10px;color:#F5F6F8">Pro_Cam_HS</h3>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#A6ACBA;flex:1">Upload a product photo, get an HS (Harmonized System) chapter-level classification with a confidence score — today it identifies the 2-digit chapter, not yet the full 8-digit code. Full code, duty &amp; scheme lookup is Phase 2.</p>
+      <div style="font-size:12.5px;line-height:1.8;color:#8A9099;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)">
+        <div><span style="color:#55595F">Who it&#39;s for —</span> customs brokers, freight forwarders, and exporters needing a fast first classification</div>
+        <div style="margin-top:6px"><span style="color:#55595F">Planned revenue —</span> usage-based API credits, free tier for low-volume use</div>
+      </div>
+      <div class="mono" style="font-size:12px;color:#6E7585;margin-top:12px"><a href="https://pro-cam-hs.vercel.app" target="_blank" rel="noopener">pro-cam-hs.vercel.app</a></div>
+    </div>
+
+    <div class="card pcard reveal" style="display:flex;flex-direction:column">
+      <video autoplay loop muted playsinline poster="aaryaexim-logo-poster.png" style="width:240px;max-width:100%;height:auto;display:block;margin-bottom:16px" aria-label="AaryaExim.ai logo animation">
+        <source src="aaryaexim-logo-loop.webm" type="video/webm">
+        <img src="aaryaexim-logo-poster.png" alt="AaryaExim.ai logo" style="width:240px;max-width:100%;height:auto">
+      </video>
+      <div class="tag" style="background:rgba(240,168,104,.14);color:#F0A868;border:1px solid rgba(240,168,104,.28);margin-bottom:14px;align-self:flex-start"><span class="dot" style="background:#F0A868"></span>In development</div>
+      <h3 class="h3t" style="margin:0 0 10px;color:#F5F6F8">AaryaExim.ai <span style="font-size:13px;color:#6E7585;font-weight:500">(CBRE)</span></h3>
+      <p style="margin:0 0 16px;font-size:14px;line-height:1.7;color:#A6ACBA;flex:1">Our flagship: a government-grade EXIM compliance intelligence platform on a seven-engine architecture — duty, SCOMET screening, ministry mapping, document checks, risk, and a knowledge graph — under a deterministic-first, human-in-the-loop doctrine.</p>
+      <div style="font-size:12.5px;line-height:1.8;color:#8A9099;padding-top:14px;border-top:1px solid rgba(255,255,255,.07)">
+        <div><span style="color:#55595F">Who it&#39;s for —</span> larger exporters/importers, compliance teams, and government or PSU bodies</div>
+        <div style="margin-top:6px"><span style="color:#55595F">Planned revenue —</span> enterprise SaaS licensing plus direct government/PSU contracts</div>
+      </div>
+      <div class="mono" style="font-size:12px;color:#6E7585;margin-top:12px">Architecture defined · build in progress</div>
+    </div>
+
+  </div>
+</div>
+
+<!-- MARKET OPPORTUNITY -->
+<div id="opportunity" class="sec">
+  <div class="reveal">
+    <div class="tag mono" style="background:rgba(45,212,167,.12);color:#2DD4A7;border:1px solid rgba(45,212,167,.25);margin-bottom:16px">Why this is worth building</div>
+    <h2 class="h2t" style="margin:0 0 8px;color:#F5F6F8">The market these products sit in</h2>
+    <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#A6ACBA;max-width:800px">Published government and industry figures on India&#39;s export base — not our own projections. These describe the addressable user base, not revenue already earned.</p>
+  </div>
+
+  <div class="grid3">
+    <div class="card reveal" style="padding:24px">
+      <div class="stat">~10 lakh</div>
+      <div style="font-size:13.5px;color:#A6ACBA;margin-top:6px;line-height:1.6">active Importer-Exporter Code (IEC) holders in India required to re-validate annually — each one a potential AaryaExim.ai (CBRE) user, once it ships</div>
+    </div>
+    <div class="card reveal" style="padding:24px">
+      <div class="stat">1.73 lakh</div>
+      <div style="font-size:13.5px;color:#A6ACBA;margin-top:6px;line-height:1.6">MSMEs actively exporting as of FY2024-25, up from ~52,800 in FY2020-21 — contributing roughly 48.6% of India&#39;s total export value</div>
+    </div>
+    <div class="card reveal" style="padding:24px">
+      <div class="stat">₹12.39L cr</div>
+      <div style="font-size:13.5px;color:#A6ACBA;margin-top:6px;line-height:1.6">MSME export value in FY2024-25, more than 3x the ₹3.95 lakh crore recorded in FY2020-21</div>
+    </div>
+  </div>
+  <p style="margin:18px 0 0;font-size:12px;color:#565C68">Sources: DGFT/Ministry of Commerce data as reported via TaxGuru and SME Times (2024-25 figures).</p>
+</div>
+
+<!-- ROADMAP -->
+<div id="roadmap" class="sec">
+  <div class="reveal">
+    <h2 class="h2t" style="margin:0 0 8px;color:#F5F6F8">Roadmap</h2>
+    <p style="margin:0 0 32px;font-size:15px;color:#A6ACBA;max-width:760px">A plan we intend to execute, not a guarantee. Dates are target quarters, not commitments to any third party.</p>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:0">
+
+    <div class="reveal" style="position:relative;display:flex;gap:18px;padding-bottom:32px">
+      <div class="rline"></div>
+      <div class="step" style="background:#2DD4A7;color:#0B0D12">1</div>
+      <div class="card" style="flex:1;padding:20px 22px;min-width:0">
+        <div class="tag" style="background:rgba(16,185,129,.12);color:#2DD4A7;border:1px solid rgba(16,185,129,.25);margin-bottom:10px">Done</div>
+        <h3 style="margin:0 0 6px;font-size:16.5px;color:#F5F6F8">Foundation live</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Company incorporated, HeraFeri live as a beta-testing build (not a final product), Pro_Cam_HS Step 1 (chapter-level classification) live, aaryatech.co.in published.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="position:relative;display:flex;gap:18px;padding-bottom:32px">
+      <div class="rline"></div>
+      <div class="step" style="background:rgba(240,168,104,.18);color:#F0A868;border:1.5px solid #F0A868">2</div>
+      <div class="card" style="flex:1;padding:20px 22px;min-width:0">
+        <div class="tag" style="background:rgba(240,168,104,.14);color:#F0A868;border:1px solid rgba(240,168,104,.28);margin-bottom:10px">Next 2–3 quarters</div>
+        <h3 style="margin:0 0 6px;font-size:16.5px;color:#F5F6F8">Depth &amp; recognition</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Pro_Cam_HS Phase 2 (full 8-digit HS code, duty, and scheme lookup); CBRE engine build-out for AaryaExim.ai, informed by HeraFeri&#39;s beta-testing feedback; DPIIT Startup India recognition; first paid pilot users targeted on AaryaExim.ai (CBRE) itself.</p>
+      </div>
+    </div>
+
+    <div class="reveal" style="position:relative;display:flex;gap:18px">
+      <div class="step" style="background:rgba(255,255,255,.06);color:#A6ACBA;border:1.5px solid rgba(255,255,255,.18)">3</div>
+      <div class="card" style="flex:1;padding:20px 22px;min-width:0">
+        <div class="tag" style="background:rgba(76,110,245,.12);color:#8EA2F7;border:1px solid rgba(76,110,245,.25);margin-bottom:10px">Beyond that</div>
+        <h3 style="margin:0 0 6px;font-size:16.5px;color:#F5F6F8">Scale &amp; revenue</h3>
+        <p style="margin:0;font-size:13.5px;line-height:1.65;color:#A6ACBA">Enterprise and government rollout of AaryaExim.ai/CBRE; usage-based monetisation across all three products; expansion into the agricultural and document-verification areas of our registered scope.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- RESEARCH PIPELINE -->
+<div id="pipeline" class="sec">
+  <div class="reveal">
+    <div class="tag mono" style="background:rgba(76,110,245,.12);color:#8EA2F7;border:1px solid rgba(76,110,245,.25);margin-bottom:16px">Not yet public products</div>
+    <h2 class="h2t" style="margin:0 0 8px;color:#F5F6F8">Research pipeline</h2>
+    <p style="margin:0 0 28px;font-size:15px;line-height:1.7;color:#A6ACBA;max-width:820px">Beyond the three current builds, these are research threads already under active work in other sessions and folders — each one maps to a category in our registered scope of business above, but none of them is a shipped product yet. Stage is stated honestly, not rounded up.</p>
+  </div>
+
+  <div class="gridauto">
+
+    <div class="card reveal" style="padding:22px">
+      <div class="tag" style="background:rgba(240,168,104,.14);color:#F0A868;border:1px solid rgba(240,168,104,.28);margin-bottom:12px">Early build</div>
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Predoc</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#A6ACBA">A white-label document-collection and tracking platform, starting with loan DSAs and designed to extend to other service agents — insurance, property registration, visa consultants, and more.</p>
+      <p style="margin:0;font-size:12.5px;color:#8A9099"><span style="color:#55595F">For —</span> DSAs, banks, and NBFCs</p>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#55595F">Scope category: document verification services</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <div class="tag" style="background:rgba(240,168,104,.14);color:#F0A868;border:1px solid rgba(240,168,104,.28);margin-bottom:12px">Prototype</div>
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">AaryaDoc <span style="font-size:12px;color:#6E7585;font-weight:500">(Satyapatra)</span></h3>
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#A6ACBA">A rule-based, offline-capable engine that checks whether a person&#39;s identity and property documents agree with each other — not whether any single document is authentic. Built as a hackathon submission (not selected as a winner) and later submitted to a state-level innovation challenge (not shortlisted for its final round); development continues independently.</p>
+      <p style="margin:0;font-size:12.5px;color:#8A9099"><span style="color:#55595F">For —</span> government document counters today; banks and NBFCs identified as a natural next market</p>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#55595F">Scope category: document verification services</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <div class="tag" style="background:rgba(76,110,245,.14);color:#8EA2F7;border:1px solid rgba(76,110,245,.28);margin-bottom:12px">Concept / in design</div>
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">AaryaComply</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#A6ACBA">An AI-agent-managed compliance and bookkeeping system, built first to run this company&#39;s own filings and accounts, with a white-label version planned for other companies to run under their own name.</p>
+      <p style="margin:0;font-size:12.5px;color:#8A9099"><span style="color:#55595F">For —</span> early-stage private companies managing compliance and fundraising admin</p>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#55595F">Scope category: AI-agent orchestration &amp; consultancy</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <div class="tag" style="background:rgba(45,212,167,.14);color:#2DD4A7;border:1px solid rgba(45,212,167,.28);margin-bottom:12px">Phase 1 · paper trading</div>
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">AaryaEdge</h3>
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#A6ACBA">An algorithmic trading-intelligence platform for Indian F&amp;O markets, built on a human-gate doctrine — the system surfaces signals, a person decides every trade. SEBI Research Analyst registration is a required step before any live SaaS launch.</p>
+      <p style="margin:0;font-size:12.5px;color:#8A9099"><span style="color:#55595F">For —</span> retail and semi-professional F&amp;O traders</p>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#55595F">Scope category: financial market analytics</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <div class="tag" style="background:rgba(76,110,245,.14);color:#8EA2F7;border:1px solid rgba(76,110,245,.28);margin-bottom:12px">Research phase</div>
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">MSFI <span style="font-size:12px;color:#6E7585;font-weight:500">(Micro Soil Fertility Improvement)</span></h3>
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#A6ACBA">An agricultural soil-fertility project combining AI analysis with soil laboratory testing. Deliberately kept outside the company&#39;s day-to-day scope until the underlying research is revisited in depth.</p>
+      <p style="margin:0;font-size:12.5px;color:#8A9099"><span style="color:#55595F">For —</span> farmers and agricultural input advisors</p>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#55595F">Scope category: agricultural &amp; rural technology · planned future addition</p>
+    </div>
+
+    <div class="card reveal" style="padding:22px">
+      <div class="tag" style="background:rgba(255,255,255,.08);color:#C8CCD6;border:1px solid rgba(255,255,255,.16);margin-bottom:12px">Pain point identified</div>
+      <h3 class="h3t" style="margin:0 0 8px;color:#F5F6F8">Bank–EXIM documentation support <span style="font-size:12px;color:#6E7585;font-weight:500">(unnamed)</span></h3>
+      <p style="margin:0 0 10px;font-size:13.5px;line-height:1.65;color:#A6ACBA">Observed problem, not yet a designed solution: branch staff who receive export-import documents from exporters and importers are trained in general banking and documentation, but few have deep EXIM-specific knowledge — so queries and submissions often can&#39;t be answered or checked correctly at the branch, which delays the exporter or importer on the other side. Early research into whether a guided reference or co-pilot at the point of document receipt could close that gap; the shape of any solution is still undecided.</p>
+      <p style="margin:0;font-size:12.5px;color:#8A9099"><span style="color:#55595F">For —</span> bank branch staff handling EXIM documents, and by extension the exporters/importers waiting on them</p>
+      <p style="margin:6px 0 0;font-size:11.5px;color:#55595F">Scope category: EXIM trade compliance technology · earliest research stage</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- STANDARD -->
+<div id="standard" class="sec">
+  <div class="card reveal" style="background:linear-gradient(135deg,rgba(240,168,104,.08),rgba(76,110,245,.06))">
+    <h2 style="margin:0 0 14px;font-size:clamp(20px,4vw,25px);color:#F5F6F8">Our documentation standard</h2>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.75;color:#C8CCD6;max-width:760px">Every product we describe — to a reviewer, a college, or a government body — follows one rule: evidence over claims. If a feature isn&#39;t built yet, we say so. If a check hasn&#39;t been run, it&#39;s marked &quot;not analyzed,&quot; not silently assumed to pass. Every claim traces back to a named, accountable person.</p>
+    <div style="display:flex;gap:22px;flex-wrap:wrap">
+      <div style="font-size:13px;color:#E7E9EE;font-weight:600;display:flex;align-items:center;gap:8px"><span style="color:#2DD4A7">✓</span>No overclaiming beyond current scope</div>
+      <div style="font-size:13px;color:#E7E9EE;font-weight:600;display:flex;align-items:center;gap:8px"><span style="color:#2DD4A7">✓</span>Gaps stated, not hidden</div>
+      <div style="font-size:13px;color:#E7E9EE;font-weight:600;display:flex;align-items:center;gap:8px"><span style="color:#2DD4A7">✓</span>Named human accountability</div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY -->
+<div id="apply" class="sec">
+  <div class="reveal">
+    <div class="tag mono" style="background:rgba(76,110,245,.12);color:#8FA2FF;border:1px solid rgba(76,110,245,.28);margin-bottom:16px">Internships</div>
+    <h2 class="h2t" style="margin:0 0 8px;color:#F5F6F8">Apply, or ask us to meet</h2>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#A6ACBA;max-width:760px">We are currently taking students from Computer Engineering / Information Technology / BCA / BSc (CS or IT) branches. Mechanical and Data Analytics tracks are not open yet &mdash; tell us anyway and we will reach out when they are. There is no fixed internship length on our side: tell us what your college requires and we work to that.</p>
+    <div class="card" style="max-width:760px;margin:0 0 28px;padding:16px 18px;background:rgba(45,212,167,.06);border:1px solid rgba(45,212,167,.22)">
+      <p style="margin:0;font-size:13.5px;line-height:1.7;color:#A6ACBA"><span style="color:#2DD4A7;font-weight:600">Safety note:</span> AaryaTech has zero tolerance for harassment of any kind. If you ever face an issue during your internship, you can raise it directly with our Co-Director Rucha Acharya, or with the district&#39;s Local Complaints Committee (constituted under the POSH Act, 2013, independent of company size) &mdash; we will support either path.</p>
+    </div>
+  </div>
+
+  <div class="fgrid" style="align-items:start">
+
+    <!-- Student application -->
+    <form class="card reveal" id="studentForm">
+      <h3 class="h3t" style="margin:0 0 4px;color:#F5F6F8">Student internship application</h3>
+      <p style="margin:0 0 20px;font-size:13px;color:#6E7585">Opens an email to us with your details filled in &mdash; just hit send.</p>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Full name <span class="freq">*</span></label>
+          <input class="finput" id="sName" type="text" placeholder="Your name">
+        </div>
+        <div class="ffield">
+          <label class="flabel">College <span class="freq">*</span></label>
+          <input class="finput" id="sCollege" type="text" placeholder="Your college">
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Branch / course <span class="freq">*</span></label>
+          <select class="fselect" id="sBranch">
+            <option value="">Select one</option>
+            <option value="Computer Engineering (B.E./B.Tech/Diploma)">Computer Engineering (B.E./B.Tech/Diploma)</option>
+            <option value="Information Technology (B.E./B.Tech/Diploma)">Information Technology (B.E./B.Tech/Diploma)</option>
+            <option value="BCA">BCA</option>
+            <option value="BSc Computer Science / IT">BSc Computer Science / IT</option>
+            <option value="Other (Mechanical, Data Analytics, etc. - not yet open)">Other (Mechanical, Data Analytics, etc. &mdash; not yet open)</option>
+          </select>
+        </div>
+        <div class="ffield">
+          <label class="flabel">Current year / semester <span class="freq">*</span></label>
+          <input class="finput" id="sYear" type="text" placeholder="e.g. 3rd year, 6th sem">
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Email <span class="freq">*</span></label>
+          <input class="finput" id="sEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Phone <span class="freq">*</span></label>
+          <input class="finput" id="sPhone" type="tel" placeholder="+91">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">City / district</label>
+        <input class="finput" id="sCity" type="text" placeholder="e.g. Nadiad, Kheda">
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Internship duration &amp; mode your college requires <span class="freq">*</span></label>
+        <input class="finput" id="sDuration" type="text" placeholder="e.g. 8 weeks, full-time">
+        <div class="fnote">We follow your college&#39;s required length &mdash; tell us what it is.</div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Earliest start date</label>
+          <input class="finput" id="sStart" type="date">
+        </div>
+        <div class="ffield">
+          <label class="flabel">GitHub / portfolio link</label>
+          <input class="finput" id="sPortfolio" type="text" placeholder="github.com/you">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Skills / tools you know</label>
+        <input class="finput" id="sSkills" type="text" placeholder="e.g. Python, React, SQL">
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">What do you want to build or learn?</label>
+        <textarea class="ftextarea" id="sBuild" placeholder="A couple of lines is enough"></textarea>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Resume link (Drive, GitHub, etc. &mdash; optional)</label>
+        <input class="finput" id="sResume" type="text" placeholder="Link to your resume">
+      </div>
+
+      <label class="fcheckrow">
+        <input type="checkbox" id="sCertNeeded">
+        <span>My college requires a completion certificate from the host company</span>
+      </label>
+
+      <button type="submit" class="btn-primary" style="width:100%">Send application</button>
+      <div class="fnote hidden" id="sMissingMsg" style="color:#E3677E;margin-top:10px">Please fill the fields marked * first.</div>
+      <div class="fnote hidden" id="sDoneMsg" style="color:#2DD4A7;margin-top:10px">Your email app should have opened with the details filled in &mdash; just hit send.</div>
+    </form>
+
+    <!-- Meeting request -->
+    <form class="card reveal" id="meetingForm">
+      <h3 class="h3t" style="margin:0 0 4px;color:#F5F6F8">Request a meeting</h3>
+      <p style="margin:0 0 20px;font-size:13px;color:#6E7585">For Training &amp; Placement officers or college staff &mdash; a short, no-commitment call or visit to discuss internship collaboration.</p>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Name <span class="freq">*</span></label>
+          <input class="finput" id="mName" type="text" placeholder="Your name">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Designation</label>
+          <input class="finput" id="mDesignation" type="text" placeholder="e.g. T&amp;P Officer">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">College / institution <span class="freq">*</span></label>
+        <input class="finput" id="mCollege" type="text" placeholder="College name">
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Email <span class="freq">*</span></label>
+          <input class="finput" id="mEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Phone <span class="freq">*</span></label>
+          <input class="finput" id="mPhone" type="tel" placeholder="+91">
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Purpose</label>
+          <select class="fselect" id="mPurpose">
+            <option value="Discuss internship collaboration / MOU">Discuss internship collaboration / MOU</option>
+            <option value="Just exploring">Just exploring</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="ffield">
+          <label class="flabel">Preferred mode</label>
+          <select class="fselect" id="mMode">
+            <option value="Phone call">Phone call</option>
+            <option value="Video call">Video call</option>
+            <option value="In-person visit">In-person visit</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Preferred date &amp; time (option 1)</label>
+          <input class="finput" id="mSlot1" type="text" placeholder="e.g. Tue 9 Dec, 11am">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Option 2 (optional)</label>
+          <input class="finput" id="mSlot2" type="text" placeholder="e.g. Wed 10 Dec, 3pm">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Note (optional)</label>
+        <textarea class="ftextarea" id="mNote" placeholder="Anything else we should know"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%">Request meeting</button>
+      <div class="fnote hidden" id="mMissingMsg" style="color:#E3677E;margin-top:10px">Please fill the fields marked * first.</div>
+      <div class="fnote hidden" id="mDoneMsg" style="color:#2DD4A7;margin-top:10px">Your email app should have opened with the request filled in &mdash; just hit send.</div>
+    </form>
+
+  </div>
+</div>
+
+<!-- CONTACT / FOOTER -->
+<div id="contact" class="sec" style="padding-bottom:56px;border-top:1px solid rgba(255,255,255,.08)">
+  <div class="reveal footflex" style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:28px;padding-top:40px">
+    <div style="flex:1 1 320px">
+      <h2 style="margin:0 0 14px;font-size:clamp(19px,3.6vw,23px);color:#F5F6F8">Get in touch</h2>
+      <p style="margin:0 0 8px;font-size:14.5px;color:#A6ACBA">For DPIIT review, college partnerships, internships, investor conversations, or general inquiries:</p>
+      <a href="mailto:contact@aaryatech.co.in" style="font-size:16px;font-weight:600">contact@aaryatech.co.in</a>
+    </div>
+    <div class="mono" style="flex:0 0 320px;font-size:13px;color:#6E7585;line-height:1.8">
+      AaryaTech Intelligence and Innovations Pvt Ltd<br>
+      Shop No. 91-92 F.F, Nandani Plaza<br>
+      Modasa Road, Kapadwanj, Kheda – 387620<br>
+      Gujarat, India
+    </div>
+  </div>
+  <p style="margin:24px 0 0;font-size:12px;color:#565C68;max-width:900px">Scope of business per Memorandum of Association (Form INC-33) and Articles of Association (Form INC-34) filed with the Registrar of Companies, Gujarat, under the Companies Act, 2013. CIN: U62099GJ2026PTC186785. Market figures cited above are from public government/industry sources, current as of FY2024-25.</p>
+</div>
+
+</div>
+
+<button class="totop" id="toTopBtn" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+
+<script>
+(function(){
+  // Back-to-top button
+  var toTopBtn = document.getElementById('toTopBtn');
+  function updateToTop() {
+    toTopBtn.classList.toggle('show', window.scrollY > 500);
+  }
+  window.addEventListener('scroll', updateToTop, { passive: true });
+  updateToTop();
+  toTopBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Reveal-on-scroll
+  try {
+    var els = document.querySelectorAll('.reveal');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    els.forEach(function(el){ io.observe(el); });
+  } catch (e) {}
+
+  // Speech synthesis toggle — calm, confident female voice
+  var speaking = false;
+  var speakBtn = document.getElementById('speakBtn');
+  var speakIconOn = document.getElementById('speakIconOn');
+  var speakIconOff = document.getElementById('speakIconOff');
+  var speakLabel = document.getElementById('speakLabel');
+  var overviewText = document.getElementById('overviewText').textContent;
+
+  // Ranked by how reliably they read as a calm, confident female voice across platforms
+  var FEMALE_VOICE_PREFS = [
+    'Google UK English Female', 'Google US English Female',
+    'Microsoft Zira', 'Microsoft Aria', 'Microsoft Jenny',
+    'Samantha', 'Victoria', 'Moira', 'Tessa', 'Karen', 'Fiona',
+    'Female'
+  ];
+  var cachedVoice = null;
+  function pickFemaleVoice() {
+    if (cachedVoice) return cachedVoice;
+    var voices = [];
+    try { voices = window.speechSynthesis.getVoices() || []; } catch (e) {}
+    if (!voices.length) return null;
+    var english = voices.filter(function(v){ return /^en/i.test(v.lang); });
+    var pool = english.length ? english : voices;
+    for (var i = 0; i < FEMALE_VOICE_PREFS.length; i++) {
+      var name = FEMALE_VOICE_PREFS[i];
+      var match = pool.find(function(v){ return v.name.indexOf(name) !== -1; });
+      if (match) { cachedVoice = match; return match; }
+    }
+    // fall back to anything whose own name says "female"
+    var byWord = pool.find(function(v){ return /female/i.test(v.name); });
+    if (byWord) { cachedVoice = byWord; return byWord; }
+    return null;
+  }
+  try {
+    window.speechSynthesis.onvoiceschanged = function(){ cachedVoice = null; pickFemaleVoice(); };
+    pickFemaleVoice();
+  } catch (e) {}
+
+  function setSpeakingUI(on) {
+    speaking = on;
+    speakBtn.classList.toggle('on', on);
+    speakIconOn.classList.toggle('hidden', !on);
+    speakIconOff.classList.toggle('hidden', on);
+    speakLabel.textContent = on ? 'Stop listening' : 'Listen to overview';
+  }
+
+  speakBtn.addEventListener('click', function(){
+    try {
+      if (speaking) {
+        window.speechSynthesis.cancel();
+        setSpeakingUI(false);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      var utter = new SpeechSynthesisUtterance(overviewText);
+      var voice = pickFemaleVoice();
+      if (voice) { utter.voice = voice; utter.lang = voice.lang; }
+      utter.rate = 0.93;   // calm: unhurried, not slow enough to sound hesitant
+      utter.pitch = 0.95;  // confident: a touch lower than default, not flattened
+      utter.volume = 1;
+      utter.onend = function(){ setSpeakingUI(false); };
+      utter.onerror = function(){ setSpeakingUI(false); };
+      window.speechSynthesis.speak(utter);
+      setSpeakingUI(true);
+    } catch (e) {}
+  });
+  window.addEventListener('beforeunload', function(){ try { window.speechSynthesis.cancel(); } catch(e){} });
+
+  // Student application form
+  var studentForm = document.getElementById('studentForm');
+  studentForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var val = function(id){ return document.getElementById(id).value; };
+    var checked = document.getElementById('sCertNeeded').checked;
+    var required = ['sName','sCollege','sBranch','sEmail','sPhone','sDuration'];
+    var missing = required.some(function(id){ return !val(id); });
+    document.getElementById('sMissingMsg').classList.toggle('hidden', !missing);
+    document.getElementById('sDoneMsg').classList.add('hidden');
+    if (missing) return;
+    var lines = [
+      'Name: ' + val('sName'),
+      'College: ' + val('sCollege'),
+      'Branch / course: ' + val('sBranch'),
+      'Year / semester: ' + val('sYear'),
+      'Email: ' + val('sEmail'),
+      'Phone: ' + val('sPhone'),
+      'City / district: ' + val('sCity'),
+      'Internship duration & mode required by college: ' + val('sDuration'),
+      'Earliest start date: ' + val('sStart'),
+      'GitHub / portfolio: ' + val('sPortfolio'),
+      'Skills / tools: ' + val('sSkills'),
+      'What they want to build or learn: ' + val('sBuild'),
+      'Resume link: ' + val('sResume'),
+      'College requires a completion certificate: ' + (checked ? 'Yes' : 'Not stated')
+    ];
+    var subject = 'Internship application - ' + val('sName') + ' (' + val('sCollege') + ')';
+    var body = lines.join('\n');
+    try { window.open('mailto:contact@aaryatech.co.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank'); } catch (e) {}
+    document.getElementById('sDoneMsg').classList.remove('hidden');
+  });
+
+  // Meeting request form
+  var meetingForm = document.getElementById('meetingForm');
+  meetingForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var val = function(id){ return document.getElementById(id).value; };
+    var required = ['mName','mCollege','mEmail','mPhone'];
+    var missing = required.some(function(id){ return !val(id); });
+    document.getElementById('mMissingMsg').classList.toggle('hidden', !missing);
+    document.getElementById('mDoneMsg').classList.add('hidden');
+    if (missing) return;
+    var lines = [
+      'Name: ' + val('mName'),
+      'Designation: ' + val('mDesignation'),
+      'College / institution: ' + val('mCollege'),
+      'Email: ' + val('mEmail'),
+      'Phone: ' + val('mPhone'),
+      'Purpose: ' + val('mPurpose'),
+      'Preferred mode: ' + val('mMode'),
+      'Preferred date & time (option 1): ' + val('mSlot1'),
+      'Option 2: ' + val('mSlot2'),
+      'Note: ' + val('mNote')
+    ];
+    var subject = 'Meeting request - ' + val('mCollege');
+    var body = lines.join('\n');
+    try { window.open('mailto:contact@aaryatech.co.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank'); } catch (e) {}
+    document.getElementById('mDoneMsg').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
