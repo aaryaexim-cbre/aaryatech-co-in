@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AaryaExim.ai (CBRE) — Architecture Outline — AaryaTech</title>
+<meta name="description" content="AaryaExim.ai's CBRE architecture outline — the rule book, the doctrine, the seven engines, and how it is kept current.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pagewrap">
+
+<!-- NAV -->
+<div class="navbar">
+<div class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;flex-wrap:wrap;gap:14px">
+  <a href="index.html" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#1D2127;display:flex;align-items:center;gap:9px;text-decoration:none">
+    <span style="width:28px;height:28px;border-radius:7px;background:linear-gradient(135deg,#C2660D,#B8551A);display:inline-flex;align-items:center;justify-content:center;font-size:14px;color:#0B0D12;font-weight:800;flex:none">A</span>
+    <span>AaryaTech <span style="color:#C2660D">Intelligence</span>&nbsp;&amp; Innovations</span>
+  </a>
+  <div class="navrow" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <a class="navlink" href="index.html#overview">Overview</a>
+    <a class="navlink" href="about.html">About</a>
+    <a class="navlink" href="scope.html">Scope</a>
+    <a class="navlink" href="index.html#projects">Builds</a>
+    <a class="navlink" href="market.html">Market</a>
+    <a class="navlink" href="roadmap.html">Roadmap</a>
+    <a class="navlink" href="pipeline.html">Pipeline</a>
+    <a class="navlink" href="index.html#apply">Apply</a>
+    <a class="navlink" href="index.html#contact">Contact</a>
+  </div>
+</div>
+</div>
+
+<div class="sec" style="padding-top:28px;padding-bottom:0">
+  <a href="index.html#projects" class="mono" style="font-size:13px;color:#6B6F76">&larr; Back to Builds</a>
+</div>
+
+<!-- OUTLINE -->
+<div id="outline" class="sec">
+  <div class="reveal">
+    <h2 class="h2t" style="margin:0 0 8px;color:#15181D">AaryaExim.ai <span style="font-size:15px;color:#7A7E86;font-weight:500">(CBRE) — Architecture Outline</span></h2>
+    <p style="margin:0 0 20px;font-size:15px;color:#52565E;max-width:760px">What this is built on, in plain language — concept and doctrine, not internal build detail.</p>
+  </div>
+
+  <!-- LISTEN CONTROLS -->
+  <div class="reveal card" style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;margin-bottom:28px;background:#EDEFF2;border:1px solid #DCDFE3">
+    <span class="mono" style="font-size:12px;color:#6B6F76;margin-right:4px">Prefer to listen?</span>
+    <button id="listenBtn" type="button" style="font:inherit;font-size:13px;font-weight:600;color:#fff;background:#C2660D;border:none;border-radius:8px;padding:9px 16px;cursor:pointer;display:inline-flex;align-items:center;gap:7px">
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+      Read aloud
+    </button>
+    <button id="pauseBtn" type="button" style="font:inherit;font-size:13px;font-weight:600;color:#15181D;background:#fff;border:1px solid #DCDFE3;border-radius:8px;padding:9px 16px;cursor:pointer">
+      Pause / Resume
+    </button>
+    <button id="stopBtn" type="button" style="font:inherit;font-size:13px;font-weight:600;color:#15181D;background:#fff;border:1px solid #DCDFE3;border-radius:8px;padding:9px 16px;cursor:pointer">
+      Stop
+    </button>
+    <span id="listenStatus" class="mono" style="font-size:11.5px;color:#8B8F96;margin-left:2px"></span>
+  </div>
+
+  <div id="readContent" style="display:flex;flex-direction:column;gap:22px;max-width:800px">
+
+    <div class="reveal card" style="padding:22px 24px">
+      <p style="margin:0 0 14px;font-size:14.5px;line-height:1.75;color:#2E3136">At the core of AaryaExim.ai sits what we think of as a living rule book — the static body of India's EXIM law (ITC-HS codes, DGFT notifications, CBIC duty structures), held as fixed rules rather than AI guesses.</p>
+      <p style="margin:0;font-size:14.5px;line-height:1.75;color:#2E3136">Every government notification that comes in acts as a timestamped entry into that book — it amends or adds to a chapter, but it never erases what came before. Each rule carries its own history: when it was first written, when it was last confirmed, and every amendment since, each one time-stamped. The book can always answer not just "what's the rule today," but "what was the rule on this date, and what changed since." Nothing is ever deleted — older versions are marked superseded, not removed.</p>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px">
+      <h3 class="h3t" style="margin:0 0 10px;font-size:16.5px;color:#15181D">How the book gets updated</h3>
+      <p style="margin:0;font-size:14px;line-height:1.75;color:#52565E">Government websites are checked twice daily for changes. Each flagged update is reviewed by an EXIM domain expert — drawn from retired DGFT, Customs, CHA, or FIEO backgrounds — who verifies it against the source before it's signed off and added to the book. Nothing updates automatically; every change carries a named, accountable reviewer.</p>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px">
+      <h3 class="h3t" style="margin:0 0 12px;font-size:16.5px;color:#15181D">Three principles guide the book's use</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.7;color:#52565E">
+        <div><strong style="color:#15181D">Deterministic-first</strong> — the AI layer explains what the book says; it never decides the outcome. The rules decide.</div>
+        <div><strong style="color:#15181D">Human Gate</strong> — a qualified human always confirms before anything compliance-relevant is acted on. AI output is advisory, never authoritative.</div>
+      </div>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px">
+      <h3 class="h3t" style="margin:0 0 12px;font-size:16.5px;color:#15181D">Three ways to read the book</h3>
+      <div style="display:flex;flex-direction:column;gap:10px;font-size:14px;line-height:1.7;color:#52565E">
+        <div><strong style="color:#15181D">Level 1</strong> — the plain rule itself, no AI involved</div>
+        <div><strong style="color:#15181D">Level 2</strong> — the rule plus live web context</div>
+        <div><strong style="color:#15181D">Level 3</strong> — full AI explanation, still traceable back to the plain rule underneath</div>
+      </div>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px">
+      <h3 class="h3t" style="margin:0 0 12px;font-size:16.5px;color:#15181D">Seven engines work together around the book</h3>
+      <div style="display:flex;flex-direction:column;gap:9px;font-size:14px;line-height:1.7;color:#52565E">
+        <div><strong style="color:#15181D">CBRE</strong> — the rule book itself</div>
+        <div><strong style="color:#15181D">SCOMET</strong> — screens for restricted/dual-use goods needing special export clearance</div>
+        <div><strong style="color:#15181D">CBIC Duty</strong> — calculates applicable customs duty</div>
+        <div><strong style="color:#15181D">Ministry Mapping</strong> — routes a product to the right regulatory ministry (BIS, CDSCO, APEDA, and others)</div>
+        <div><strong style="color:#15181D">Document Engine</strong> — checks required paperwork for a given trade</div>
+        <div><strong style="color:#15181D">RUM Risk</strong> — flags higher-risk shipments for extra scrutiny</div>
+        <div><strong style="color:#15181D">Knowledge Graph</strong> — connects related rules, precedents, and notifications</div>
+      </div>
+      <p style="margin:16px 0 0;font-size:13.5px;line-height:1.7;color:#6B6F76">Every rule in the book traces back to its original government source — notification number and gazette reference — so nothing here is an unsourced claim.</p>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px">
+      <p style="margin:0;font-size:14px;line-height:1.75;color:#52565E"><strong style="color:#15181D">Scale of the book today:</strong> over 24,000 ITC-HS codes, spanning nearly all 98 chapters of India's tariff schedule.</p>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px">
+      <h3 class="h3t" style="margin:0 0 10px;font-size:16.5px;color:#15181D">How HeraFeri fits in</h3>
+      <p style="margin:0;font-size:14px;line-height:1.75;color:#52565E">HeraFeri (<a href="https://heraferi.co.in" target="_blank" rel="noopener">heraferi.co.in</a>) is our live beta — a smaller, public-facing test of this same approach. It works from a static, one-time snapshot of the rule book rather than the continuously updated version, with AI explaining that fixed snapshot in plain conversation. It exists to prove, with real users and real questions, that the underlying approach works — before the full, continuously updated rule book goes live. Once validated, HeraFeri is intended to grow into AaryaExim.ai operating on live data in the real world.</p>
+    </div>
+
+    <div class="reveal card" style="padding:22px 24px;background:rgba(194,102,13,.06);border:1px solid rgba(194,102,13,.18)">
+      <p style="margin:0;font-size:14px;line-height:1.75;color:#2E3136"><strong style="color:#15181D">Status:</strong> The book's architecture is built and the content is substantially loaded. Development continues toward validation by EXIM domain professionals before wider release.</p>
+    </div>
+
+  </div>
+</div>
+
+<div class="sec" style="padding-bottom:48px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);margin-top:8px">
+  <p class="mono" style="margin:0;font-size:12px;color:#8B8F96">AaryaTech Intelligence and Innovations Pvt Ltd &middot; CIN U62099GJ2026PTC186785 &middot; <a href="index.html" style="color:#8B8F96;text-decoration:underline">Home</a> &middot; <a href="index.html#contact" style="color:#8B8F96;text-decoration:underline">Contact</a></p>
+</div>
+
+</div>
+
+<button class="totop" id="toTopBtn" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script src="script.js"></script>
+<script>
+(function(){
+  var listenBtn = document.getElementById('listenBtn');
+  var pauseBtn = document.getElementById('pauseBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var statusEl = document.getElementById('listenStatus');
+  var content = document.getElementById('readContent');
+  var supported = 'speechSynthesis' in window;
+
+  if (!supported) {
+    if (statusEl) statusEl.textContent = 'Read-aloud is not supported in this browser.';
+    if (listenBtn) listenBtn.disabled = true;
+    if (pauseBtn) pauseBtn.disabled = true;
+    if (stopBtn) stopBtn.disabled = true;
+    return;
+  }
+
+  function getText() {
+    return content.innerText.replace(/\s+/g, ' ').trim();
+  }
+
+  listenBtn.addEventListener('click', function () {
+    window.speechSynthesis.cancel();
+    var utter = new SpeechSynthesisUtterance(getText());
+    utter.rate = 0.95;
+    utter.onstart = function () { statusEl.textContent = 'Reading…'; };
+    utter.onend = function () { statusEl.textContent = ''; };
+    utter.onerror = function () { statusEl.textContent = 'Could not read aloud.'; };
+    window.speechSynthesis.speak(utter);
+  });
+
+  pauseBtn.addEventListener('click', function () {
+    if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+      window.speechSynthesis.pause();
+      statusEl.textContent = 'Paused';
+    } else if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+      statusEl.textContent = 'Reading…';
+    }
+  });
+
+  stopBtn.addEventListener('click', function () {
+    window.speechSynthesis.cancel();
+    statusEl.textContent = '';
+  });
+})();
+</script>
+</body>
+</html>
