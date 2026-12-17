@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Apply — AaryaTech Intelligence and Innovations</title>
+<meta name="description" content="Apply for an internship at AaryaTech Intelligence and Innovations, or request a meeting with us — for students and for Training & Placement officers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="pagewrap">
+
+<!-- NAV -->
+<div class="navbar">
+<div class="sec" style="display:flex;justify-content:space-between;align-items:center;padding-top:16px;padding-bottom:16px;flex-wrap:wrap;gap:14px">
+  <a href="index.html" style="font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:17px;color:#1D2127;display:flex;align-items:center;gap:9px;text-decoration:none">
+    <video autoplay loop muted playsinline poster="aaryatech-icon-poster.png" style="width:44px;height:44px;flex:none;display:inline-block" aria-label="AaryaTech logo animation"><source src="aaryatech-icon-loop.webm" type="video/webm"><img src="aaryatech-icon-poster.png" alt="AaryaTech logo" style="width:44px;height:44px"></video>
+    <span>AaryaTech <span style="color:#C2660D">Intelligence</span>&nbsp;&amp; Innovations</span>
+  </a>
+  <div class="navrow" style="display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+    <a class="navlink" href="index.html">Overview</a>
+    <a class="navlink" href="about.html">About</a>
+    <a class="navlink" href="scope.html">Scope</a>
+    <a class="navlink" href="builds.html">Builds</a>
+    <a class="navlink" href="market.html">Market</a>
+    <a class="navlink" href="roadmap.html">Roadmap</a>
+    <a class="navlink" href="pipeline.html">Pipeline</a>
+    <a class="navlink" href="apply.html">Apply</a>
+    <a class="navlink" href="contact.html">Contact</a>
+  </div>
+</div>
+</div>
+
+<div class="sec" style="padding-top:28px;padding-bottom:0">
+  <a href="index.html" class="mono" style="font-size:13px;color:#6B6F76">&larr; Back to home</a>
+</div>
+
+<!-- APPLY -->
+<div id="apply" class="sec">
+  <div class="reveal">
+    <div class="tag mono" style="background:rgba(74,84,209,.12);color:#4A54D1;border:1px solid rgba(74,84,209,.28);margin-bottom:16px">Internships</div>
+    <h2 class="h2t" style="margin:0 0 8px;color:#15181D">Apply, or ask us to meet</h2>
+    <p style="margin:0 0 20px;font-size:15px;line-height:1.7;color:#52565E;max-width:760px">We are currently taking students from Computer Engineering / Information Technology / BCA / BSc (CS or IT) branches. Mechanical and Data Analytics tracks are not open yet &mdash; tell us anyway and we will reach out when they are. There is no fixed internship length on our side: tell us what your college requires and we work to that.</p>
+    <div class="card" style="max-width:760px;margin:0 0 28px;padding:16px 18px;background:rgba(14,154,108,.06);border:1px solid rgba(14,154,108,.22)">
+      <p style="margin:0;font-size:13.5px;line-height:1.7;color:#52565E"><span style="color:#0E9A6C;font-weight:600">Safety note:</span> AaryaTech has zero tolerance for harassment of any kind. If you ever face an issue during your internship, you can raise it directly with our Co-Director Rucha Acharya, or with the district&#39;s Local Complaints Committee (constituted under the POSH Act, 2013, independent of company size) &mdash; we will support either path.</p>
+    </div>
+  </div>
+
+  <div class="fgrid" style="align-items:start">
+
+    <!-- Student application -->
+    <form class="card reveal" id="studentForm">
+      <h3 class="h3t" style="margin:0 0 4px;color:#15181D">Student internship application</h3>
+      <p style="margin:0 0 20px;font-size:13px;color:#7A7E86">Opens an email to us with your details filled in &mdash; just hit send.</p>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Full name <span class="freq">*</span></label>
+          <input class="finput" id="sName" type="text" placeholder="Your name">
+        </div>
+        <div class="ffield">
+          <label class="flabel">College <span class="freq">*</span></label>
+          <input class="finput" id="sCollege" type="text" placeholder="Your college">
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Branch / course <span class="freq">*</span></label>
+          <select class="fselect" id="sBranch">
+            <option value="">Select one</option>
+            <option value="Computer Engineering (B.E./B.Tech/Diploma)">Computer Engineering (B.E./B.Tech/Diploma)</option>
+            <option value="Information Technology (B.E./B.Tech/Diploma)">Information Technology (B.E./B.Tech/Diploma)</option>
+            <option value="BCA">BCA</option>
+            <option value="BSc Computer Science / IT">BSc Computer Science / IT</option>
+            <option value="Other (Mechanical, Data Analytics, etc. - not yet open)">Other (Mechanical, Data Analytics, etc. &mdash; not yet open)</option>
+          </select>
+        </div>
+        <div class="ffield">
+          <label class="flabel">Current year / semester <span class="freq">*</span></label>
+          <input class="finput" id="sYear" type="text" placeholder="e.g. 3rd year, 6th sem">
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Email <span class="freq">*</span></label>
+          <input class="finput" id="sEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Phone <span class="freq">*</span></label>
+          <input class="finput" id="sPhone" type="tel" placeholder="+91">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">City / district</label>
+        <input class="finput" id="sCity" type="text" placeholder="e.g. Nadiad, Kheda">
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Internship duration &amp; mode your college requires <span class="freq">*</span></label>
+        <input class="finput" id="sDuration" type="text" placeholder="e.g. 8 weeks, full-time">
+        <div class="fnote">We follow your college&#39;s required length &mdash; tell us what it is.</div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Earliest start date</label>
+          <input class="finput" id="sStart" type="date">
+        </div>
+        <div class="ffield">
+          <label class="flabel">GitHub / portfolio link</label>
+          <input class="finput" id="sPortfolio" type="text" placeholder="github.com/you">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Skills / tools you know</label>
+        <input class="finput" id="sSkills" type="text" placeholder="e.g. Python, React, SQL">
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">What do you want to build or learn?</label>
+        <textarea class="ftextarea" id="sBuild" placeholder="A couple of lines is enough"></textarea>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Resume link (Drive, GitHub, etc. &mdash; optional)</label>
+        <input class="finput" id="sResume" type="text" placeholder="Link to your resume">
+      </div>
+
+      <label class="fcheckrow">
+        <input type="checkbox" id="sCertNeeded">
+        <span>My college requires a completion certificate from the host company</span>
+      </label>
+
+      <button type="submit" class="btn-primary" style="width:100%">Send application</button>
+      <div class="fnote hidden" id="sMissingMsg" style="color:#C6324C;margin-top:10px">Please fill the fields marked * first.</div>
+      <div class="fnote hidden" id="sDoneMsg" style="color:#0E9A6C;margin-top:10px">Your email app should have opened with the details filled in &mdash; just hit send.</div>
+    </form>
+
+    <!-- Meeting request -->
+    <form class="card reveal" id="meetingForm">
+      <h3 class="h3t" style="margin:0 0 4px;color:#15181D">Request a meeting</h3>
+      <p style="margin:0 0 20px;font-size:13px;color:#7A7E86">For Training &amp; Placement officers or college staff &mdash; a short, no-commitment call or visit to discuss internship collaboration.</p>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Name <span class="freq">*</span></label>
+          <input class="finput" id="mName" type="text" placeholder="Your name">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Designation</label>
+          <input class="finput" id="mDesignation" type="text" placeholder="e.g. T&amp;P Officer">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">College / institution <span class="freq">*</span></label>
+        <input class="finput" id="mCollege" type="text" placeholder="College name">
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Email <span class="freq">*</span></label>
+          <input class="finput" id="mEmail" type="email" placeholder="you@example.com">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Phone <span class="freq">*</span></label>
+          <input class="finput" id="mPhone" type="tel" placeholder="+91">
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Purpose</label>
+          <select class="fselect" id="mPurpose">
+            <option value="Discuss internship collaboration / MOU">Discuss internship collaboration / MOU</option>
+            <option value="Just exploring">Just exploring</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="ffield">
+          <label class="flabel">Preferred mode</label>
+          <select class="fselect" id="mMode">
+            <option value="Phone call">Phone call</option>
+            <option value="Video call">Video call</option>
+            <option value="In-person visit">In-person visit</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="fgrid">
+        <div class="ffield">
+          <label class="flabel">Preferred date &amp; time (option 1)</label>
+          <input class="finput" id="mSlot1" type="text" placeholder="e.g. Tue 9 Dec, 11am">
+        </div>
+        <div class="ffield">
+          <label class="flabel">Option 2 (optional)</label>
+          <input class="finput" id="mSlot2" type="text" placeholder="e.g. Wed 10 Dec, 3pm">
+        </div>
+      </div>
+
+      <div class="ffield">
+        <label class="flabel">Note (optional)</label>
+        <textarea class="ftextarea" id="mNote" placeholder="Anything else we should know"></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%">Request meeting</button>
+      <div class="fnote hidden" id="mMissingMsg" style="color:#C6324C;margin-top:10px">Please fill the fields marked * first.</div>
+      <div class="fnote hidden" id="mDoneMsg" style="color:#0E9A6C;margin-top:10px">Your email app should have opened with the request filled in &mdash; just hit send.</div>
+    </form>
+
+  </div>
+</div>
+
+<div class="sec" style="padding-bottom:48px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);margin-top:8px">
+  <p class="mono" style="margin:0;font-size:12px;color:#8B8F96">AaryaTech Intelligence and Innovations Pvt Ltd &middot; CIN U62099GJ2026PTC186785 &middot; <a href="index.html" style="color:#8B8F96;text-decoration:underline">Home</a> &middot; <a href="contact.html" style="color:#8B8F96;text-decoration:underline">Contact</a></p>
+</div>
+
+</div>
+
+<button class="totop" id="toTopBtn" aria-label="Back to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+</button>
+<script src="script.js"></script>
+<script>
+(function(){
+  // Student application form
+  var studentForm = document.getElementById('studentForm');
+  studentForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var val = function(id){ return document.getElementById(id).value; };
+    var checked = document.getElementById('sCertNeeded').checked;
+    var required = ['sName','sCollege','sBranch','sEmail','sPhone','sDuration'];
+    var missing = required.some(function(id){ return !val(id); });
+    document.getElementById('sMissingMsg').classList.toggle('hidden', !missing);
+    document.getElementById('sDoneMsg').classList.add('hidden');
+    if (missing) return;
+    var lines = [
+      'Name: ' + val('sName'),
+      'College: ' + val('sCollege'),
+      'Branch / course: ' + val('sBranch'),
+      'Year / semester: ' + val('sYear'),
+      'Email: ' + val('sEmail'),
+      'Phone: ' + val('sPhone'),
+      'City / district: ' + val('sCity'),
+      'Internship duration & mode required by college: ' + val('sDuration'),
+      'Earliest start date: ' + val('sStart'),
+      'GitHub / portfolio: ' + val('sPortfolio'),
+      'Skills / tools: ' + val('sSkills'),
+      'What they want to build or learn: ' + val('sBuild'),
+      'Resume link: ' + val('sResume'),
+      'College requires a completion certificate: ' + (checked ? 'Yes' : 'Not stated')
+    ];
+    var subject = 'Internship application - ' + val('sName') + ' (' + val('sCollege') + ')';
+    var body = lines.join('\n');
+    try { window.open('mailto:contact@aaryatech.co.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank'); } catch (e) {}
+    document.getElementById('sDoneMsg').classList.remove('hidden');
+  });
+
+  // Meeting request form
+  var meetingForm = document.getElementById('meetingForm');
+  meetingForm.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var val = function(id){ return document.getElementById(id).value; };
+    var required = ['mName','mCollege','mEmail','mPhone'];
+    var missing = required.some(function(id){ return !val(id); });
+    document.getElementById('mMissingMsg').classList.toggle('hidden', !missing);
+    document.getElementById('mDoneMsg').classList.add('hidden');
+    if (missing) return;
+    var lines = [
+      'Name: ' + val('mName'),
+      'Designation: ' + val('mDesignation'),
+      'College / institution: ' + val('mCollege'),
+      'Email: ' + val('mEmail'),
+      'Phone: ' + val('mPhone'),
+      'Purpose: ' + val('mPurpose'),
+      'Preferred mode: ' + val('mMode'),
+      'Preferred date & time (option 1): ' + val('mSlot1'),
+      'Option 2: ' + val('mSlot2'),
+      'Note: ' + val('mNote')
+    ];
+    var subject = 'Meeting request - ' + val('mCollege');
+    var body = lines.join('\n');
+    try { window.open('mailto:contact@aaryatech.co.in?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body), '_blank'); } catch (e) {}
+    document.getElementById('mDoneMsg').classList.remove('hidden');
+  });
+})();
+</script>
+</body>
+</html>
