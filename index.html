@@ -26,7 +26,6 @@
     <a class="navlink" href="builds.html">Builds</a>
     <a class="navlink" href="market.html">Market</a>
     <a class="navlink" href="roadmap.html">Roadmap</a>
-    <a class="navlink" href="pipeline.html">Pipeline</a>
     <a class="navlink" href="apply.html">Apply</a>
     <a class="navlink" href="contact.html">Contact</a>
   </div>
@@ -95,7 +94,14 @@
     <div style="flex:1 1 420px">
       <div class="tag mono" style="background:rgba(14,154,108,.12);color:#0E9A6C;border:1px solid rgba(14,154,108,.25);margin-bottom:14px"><span class="dot" style="background:#0E9A6C"></span>60-second overview</div>
       <h2 class="h2t" style="margin:0 0 12px;color:#15181D">Read it, or listen to it</h2>
-      <p id="overviewText" style="margin:0;font-size:14.5px;line-height:1.75;color:#52565E">AaryaTech Intelligence and Innovations is a Gujarat-based technology company, incorporated in November 2026 and founded by Rishi Acharya. Its registered scope of business covers artificial intelligence and software platforms, export-import trade compliance technology, financial market analytics, agricultural and rural technology, document verification, education and training, and research with government and public-sector partners. Three products are live or in active development today. HeraFeri is a beta-testing build of our EXIM compliance chat approach, used to test real queries and gather feedback — it is not the final product. Pro Cam HS classifies product photos into Harmonized System chapters, with full code and duty lookup planned next. AaryaExim.ai is the company's flagship compliance intelligence platform, built on a seven-engine architecture — including its core rule book, CBRE — and is the final product that HeraFeri's testing feeds into. Together, these form the foundation for a roadmap toward enterprise and government adoption across the company's registered areas of business.</p>
+      <ul id="overviewText" style="margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.65;color:#52565E">
+        <li style="padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#0E9A6C;font-weight:700">&#8226;</span><b style="color:#15181D">Who we are —</b> a Gujarat-based technology company, incorporated November 2026, founded by Rishi Acharya.</li>
+        <li style="padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#0E9A6C;font-weight:700">&#8226;</span><b style="color:#15181D">Registered scope —</b> AI and software platforms, export-import trade compliance technology, financial market analytics, agricultural and rural technology, document verification, education and training, and research with government and public-sector partners.</li>
+        <li style="padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#0E9A6C;font-weight:700">&#8226;</span><b style="color:#15181D">HeraFeri —</b> a beta-testing build of our EXIM compliance chat approach, used to test real queries and gather feedback. Not the final product.</li>
+        <li style="padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#0E9A6C;font-weight:700">&#8226;</span><b style="color:#15181D">Pro_Cam_HS —</b> classifies product photos into Harmonized System chapters today, with full code and duty lookup planned next.</li>
+        <li style="padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#0E9A6C;font-weight:700">&#8226;</span><b style="color:#15181D">AaryaExim.ai —</b> our flagship compliance intelligence platform, built on a seven-engine architecture including its core rule book, CBRE. The final product that HeraFeri's testing feeds into.</li>
+        <li style="padding-left:20px;position:relative"><span style="position:absolute;left:0;color:#0E9A6C;font-weight:700">&#8226;</span><b style="color:#15181D">Where this goes —</b> together, these form the foundation for a roadmap toward enterprise and government adoption across our registered areas of business.</li>
+      </ul>
     </div>
     <button class="speakbtn" id="speakBtn" aria-label="Play or stop the audio overview">
       <svg id="speakIconOn" class="pulse hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
@@ -117,7 +123,7 @@
   </div>
 </div>
 <div class="sec" style="padding-bottom:48px;padding-top:8px;border-top:1px solid rgba(0,0,0,.08);margin-top:8px">
-  <p class="mono" style="margin:0;font-size:12px;color:#8B8F96">AaryaTech Intelligence and Innovations Pvt Ltd &middot; CIN U62099GJ2026PTC186785 &middot; <a href="apply.html" style="color:#8B8F96;text-decoration:underline">Apply</a> &middot; <a href="contact.html" style="color:#8B8F96;text-decoration:underline">Contact</a></p>
+  <p class="mono" style="margin:0;font-size:12px;color:#8B8F96">AaryaTech Intelligence and Innovations Pvt Ltd &middot; CIN U62099GJ2026PTC186785 &middot; +91 6359659161 &middot; <a href="apply.html" style="color:#8B8F96;text-decoration:underline">Apply</a> &middot; <a href="contact.html" style="color:#8B8F96;text-decoration:underline">Contact</a></p>
 </div>
 
 </div>
@@ -134,7 +140,8 @@
   var speakIconOn = document.getElementById('speakIconOn');
   var speakIconOff = document.getElementById('speakIconOff');
   var speakLabel = document.getElementById('speakLabel');
-  var overviewText = document.getElementById('overviewText').textContent;
+  var overviewItems = Array.prototype.map.call(document.querySelectorAll('#overviewText li'), function(li){ return li.textContent.trim(); });
+  var overviewText = overviewItems.join('. ');
   var overviewSpeechText = overviewText.replace(/AaryaExim\.ai/g, 'AaryaExim dot A I');
 
   var FEMALE_VOICE_PREFS = [
